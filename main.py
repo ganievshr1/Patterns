@@ -1,22 +1,17 @@
-import asyncio
-from converters import *
-
+from converters import CurrencyConverter
 
 def main():
-    amount = int(input('Введите значение в USD: \n'))
+    try:
+        amount = float(input("Введите сумму в USD: "))
+        converter = CurrencyConverter()
 
-    converter = UsdRubConverter()
-    print(f"{amount} USD to RUB: {converter.convert_usd_to_rub(amount)}")
-
-    converter = UsdEurConverter()
-    print(f"{amount} USD to EUR: {converter.convert_usd_to_eur(amount)}")
-
-    converter = UsdGbpConverter()
-    print(f"{amount} USD to GBP: {converter.convert_usd_to_gbp(amount)}")
-
-    converter = UsdCnyConverter()
-    print(f"{amount} USD to CNY: {converter.convert_usd_to_cny(amount)}")
-
+        for currency in ['RUB', 'EUR', 'GBP', 'CNY']:
+            result = converter.convert(amount, currency)
+            print(f"{amount} USD → {currency}: {result}")
+    except (ValueError, TypeError) as e:
+        print(f"Ошибка ввода: {e}")
+    except RuntimeError as e:
+        print(f"Системная ошибка: {e}")
 
 if __name__ == "__main__":
     main()
